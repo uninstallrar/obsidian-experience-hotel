@@ -1,34 +1,5 @@
 import { IndexedEntity } from "./core-utils";
-import type { Room, Service, ContactMessage, User, Chat, ChatMessage } from "@shared/types";
-import { MOCK_CHAT_MESSAGES, MOCK_CHATS, MOCK_USERS } from "@shared/mock-data";
-// --- EXISTING DEMO ENTITIES (Preserved for backward compatibility) ---
-export class UserEntity extends IndexedEntity<User> {
-  static readonly entityName = "user";
-  static readonly indexName = "users";
-  static readonly initialState: User = { id: "", name: "" };
-  static seedData = MOCK_USERS;
-}
-export type ChatBoardState = Chat & { messages: ChatMessage[] };
-const SEED_CHAT_BOARDS: ChatBoardState[] = MOCK_CHATS.map(c => ({
-  ...c,
-  messages: MOCK_CHAT_MESSAGES.filter(m => m.chatId === c.id),
-}));
-export class ChatBoardEntity extends IndexedEntity<ChatBoardState> {
-  static readonly entityName = "chat";
-  static readonly indexName = "chats";
-  static readonly initialState: ChatBoardState = { id: "", title: "", messages: [] };
-  static seedData = SEED_CHAT_BOARDS;
-  async listMessages(): Promise<ChatMessage[]> {
-    const { messages } = await this.getState();
-    return messages;
-  }
-  async sendMessage(userId: string, text: string): Promise<ChatMessage> {
-    const msg: ChatMessage = { id: crypto.randomUUID(), chatId: this.id, userId, text, ts: Date.now() };
-    await this.mutate(s => ({ ...s, messages: [...s.messages, msg] }));
-    return msg;
-  }
-}
-// --- NEW AURUM STAY ENTITIES ---
+import type { Room, Service, ContactMessage } from "@shared/types";
 // 1. ROOM ENTITY
 const SEED_ROOMS: Room[] = [
   {
@@ -107,9 +78,9 @@ const SEED_ROOMS: Room[] = [
 export class RoomEntity extends IndexedEntity<Room> {
   static readonly entityName = "room";
   static readonly indexName = "rooms";
-  static readonly initialState: Room = { 
-    id: "", name: "", description: "", shortDescription: "", 
-    price: 0, capacity: 0, size: "", imageUrl: "", amenities: [], features: [] 
+  static readonly initialState: Room = {
+    id: "", name: "", description: "", shortDescription: "",
+    price: 0, capacity: 0, size: "", imageUrl: "", amenities: [], features: []
   };
   static seedData = SEED_ROOMS;
 }
@@ -154,7 +125,7 @@ export class ServiceEntity extends IndexedEntity<Service> {
 export class ContactMessageEntity extends IndexedEntity<ContactMessage> {
   static readonly entityName = "contact_msg";
   static readonly indexName = "contact_msgs";
-  static readonly initialState: ContactMessage = { 
-    id: "", name: "", email: "", message: "", createdAt: 0 
+  static readonly initialState: ContactMessage = {
+    id: "", name: "", email: "", message: "", createdAt: 0
   };
 }
