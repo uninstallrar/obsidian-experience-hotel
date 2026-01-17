@@ -80,7 +80,8 @@ function runSetupCommands() {
     const commands = [
     "bun add react-helmet-async@^2.0.0",
     "bun add @fontsource/playfair-display@^5.0.0",
-    "bun add @fontsource/inter@^5.0.0"
+    "bun add @fontsource/inter@^5.0.0",
+    "bun add react-helmet-async"
 ];
     
     if (commands.length === 0) {
