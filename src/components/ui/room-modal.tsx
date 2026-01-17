@@ -6,7 +6,6 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-  DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -21,11 +20,16 @@ export function RoomModal({ room, isOpen, onClose, onBook }: RoomModalProps) {
   if (!room) return null;
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-4xl p-0 overflow-hidden bg-white border-none shadow-2xl max-h-[90vh] flex flex-col">
+      <DialogContent className="max-w-4xl p-0 overflow-hidden bg-white border-none shadow-2xl max-h-[90vh] flex flex-col gap-0">
+        {/* Accessibility: Hidden Header */}
+        <DialogHeader className="sr-only">
+          <DialogTitle>{room.name}</DialogTitle>
+          <DialogDescription>{room.shortDescription}</DialogDescription>
+        </DialogHeader>
         <div className="relative h-64 md:h-80 shrink-0">
-          <img 
-            src={room.imageUrl} 
-            alt={room.name} 
+          <img
+            src={room.imageUrl}
+            alt={room.name}
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
@@ -49,7 +53,7 @@ export function RoomModal({ room, isOpen, onClose, onBook }: RoomModalProps) {
           <div className="space-y-8">
             <div>
               <h3 className="text-xl font-serif font-bold mb-3 text-dark">Description</h3>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-gray-600 leading-relaxed">
                 {room.description}
               </p>
             </div>
@@ -60,7 +64,7 @@ export function RoomModal({ room, isOpen, onClose, onBook }: RoomModalProps) {
                 </h3>
                 <ul className="space-y-2">
                   {room.amenities.map((amenity, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-muted-foreground">
+                    <li key={idx} className="flex items-start gap-2 text-gray-600">
                       <Check className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                       <span>{amenity}</span>
                     </li>
@@ -73,7 +77,7 @@ export function RoomModal({ room, isOpen, onClose, onBook }: RoomModalProps) {
                 </h3>
                 <ul className="space-y-2">
                   {room.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-muted-foreground">
+                    <li key={idx} className="flex items-start gap-2 text-gray-600">
                       <Check className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                       <span>{feature}</span>
                     </li>
@@ -83,8 +87,8 @@ export function RoomModal({ room, isOpen, onClose, onBook }: RoomModalProps) {
             </div>
           </div>
         </ScrollArea>
-        <div className="p-6 border-t border-border bg-gray-50 flex justify-end gap-4 shrink-0">
-          <Button variant="outline" onClick={onClose} className="border-gray-300">
+        <div className="p-6 border-t border-gray-100 bg-gray-50 flex justify-end gap-4 shrink-0">
+          <Button variant="outline" onClick={onClose} className="border-gray-300 text-gray-700 hover:bg-gray-100">
             Close
           </Button>
           <Button onClick={onBook} className="btn-gold px-8">
