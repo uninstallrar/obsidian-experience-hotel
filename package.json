@@ -1,5 +1,5 @@
 {
-  "name": "aurum-stay-o8aznqmj",
+  "name": "vite-cf-do-v2-runner",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -9,12 +9,13 @@
     "lint": "eslint --cache -f json --quiet .",
     "preview": "bun run build && vite preview --host 0.0.0.0 --port ${PORT:-4173}",
     "deploy": "bun run build && wrangler deploy",
-    "cf-typegen": "wrangler types",
-    "prepare": "bun .bootstrap.js || true"
+    "cf-typegen": "wrangler types"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
+    "@fontsource/inter": "^5.0.0",
+    "@fontsource/playfair-display": "^5.0.0",
     "@headlessui/react": "^2.2.4",
     "@hookform/resolvers": "^5.1.1",
     "@radix-ui/react-accordion": "^1.2.11",
@@ -66,6 +67,7 @@
     "react-day-picker": "^9.8.0",
     "react-dom": "^18.3.1",
     "react-flow": "^1.0.3",
+    "react-helmet-async": "^2.0.0",
     "react-hook-form": "^7.60.0",
     "react-hotkeys-hook": "^5.1.0",
     "react-resizable-panels": "^3.0.3",
